@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zerith-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-zerith}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    command: ["postgres", "-c", "wal_level=logical"]
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  zero-cache:
+    image: rocicorp/zero:0.25.12
+    container_name: zerith-zero-cache
+    environment:
+      ZERO_UPSTREAM_DB: ${ZERO_UPSTREAM_DB:-postgres://postgres:postgres@postgres:5432/zerith}
+      ZERO_QUERY_URL: ${ZERO_QUERY_URL:-http://host.docker.internal:3000/zero/query}
+      ZERO_MUTATE_URL: ${ZERO_MUTATE_URL:-http://host.docker.internal:3000/zero/mutate}
+      ZERO_ADMIN_PASSWORD: ${ZERO_ADMIN_PASSWORD:-dev-admin-password}
+      ZERO_CVR_DB: ${ZERO_CVR_DB:-postgres://postgres:postgres@postgres:5432/zerith}
+      ZERO_CHANGE_DB: ${ZERO_CHANGE_DB:-postgres://postgres:postgres@postgres:5432/zerith}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4848:4848"

@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/sync-kit" },
+    { "path": "./packages/server" },
+    { "path": "./packages/mcp" },
+    { "path": "./packages/client" },
+    { "path": "./packages/tests" }
+  ]
+}

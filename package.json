@@ -1,0 +1,30 @@
+{
+  "name": "zerith-localfirst-framework",
+  "private": true,
+  "packageManager": "bun@1.1.26",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "bun run build:sync-kit && bun run build:server && bun run build:mcp && bun run build:client && bun run build:tests",
+    "build:sync-kit": "bun run --cwd packages/sync-kit build",
+    "build:server": "bun run --cwd packages/server build",
+    "build:mcp": "bun run --cwd packages/mcp build",
+    "build:client": "bun run --cwd packages/client build",
+    "build:tests": "bun run --cwd packages/tests build",
+    "dev:server": "bun run --cwd packages/server dev",
+    "dev:client": "bun run --cwd packages/client dev",
+    "dev:mcp": "bun run --cwd packages/mcp dev",
+    "db:up": "docker compose up -d postgres zero-cache",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f",
+    "migrate": "bun run --cwd packages/server migrate",
+    "generate:zero-schema": "bun run --cwd packages/server generate:zero-schema",
+    "test": "bun run --cwd packages/tests test",
+    "test:integration": "bun run --cwd packages/tests test:integration",
+    "typecheck": "bunx tsc -b --pretty false"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

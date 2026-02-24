@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "composite": true,
+    "tsBuildInfoFile": "dist/.tsbuildinfo",
+    "types": ["vitest/globals"]
+  },
+  "references": [
+    { "path": "../sync-kit" }
+  ],
+  "include": ["src", "scripts", "vitest.config.ts"]
+}
+
